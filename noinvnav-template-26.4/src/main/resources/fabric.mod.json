@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "noinvnav",
+  "version": "1.0.0",
+  "name": "No Inventory Keyboard Navigation",
+  "description": "Disables WASD, Space, Tab cursor navigation in inventories",
+  "environment": "client",
+  "mixins": [
+    "noinvnav.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4"
+  }
+}
