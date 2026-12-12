@@ -3,7 +3,8 @@
   "package": "noinvnav.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "ExampleMixin"
+    "ExampleMixin",
+    "ContainerScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
