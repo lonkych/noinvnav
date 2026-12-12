@@ -1,8 +1,6 @@
 package noinvnav.mixin;
 
-import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -13,13 +11,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Screen.class)
 public class ExampleMixin {
-
-    @Inject(method = "nextFocusPath", at = @At("HEAD"), cancellable = true)
-    private void noinvnav$disableFocusNavigation(FocusNavigationEvent event, CallbackInfoReturnable<ComponentPath> cir) {
-        if ((Object) this instanceof AbstractContainerScreen<?>) {
-            cir.setReturnValue(null);
-        }
-    }
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void noinvnav$blockWasdSpaceTab(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
