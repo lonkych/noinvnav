@@ -75,3 +75,7 @@ repositories {
 	}
 	mavenCentral()
 }
+repositories {
+	maven { url = 'https://googleapis.com' }
+	mavenCentral()
+}
