@@ -21,12 +21,10 @@ public class ExampleMixin {
 
     @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
     private void noinvnav$onKeyPress(long window, int action, KeyEvent event, CallbackInfo ci) {
-        // Работаем только когда открыт инвентарь, сундук, верстак и т.д.
-        if (!(this.minecraft.screen instanceof AbstractContainerScreen<?> screen)) {
+        if (!(this.minecraft.screen() instanceof AbstractContainerScreen<?> screen)) {
             return;
         }
 
-        // Если печатаем в поиске креатива, JEI или наковальне — ничего не блокируем
         if (screen.getFocused() instanceof EditBox editBox && editBox.canConsumeInput()) {
             return;
         }
