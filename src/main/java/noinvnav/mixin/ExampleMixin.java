@@ -5,7 +5,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,12 +24,8 @@ public abstract class ExampleMixin extends Screen {
         }
 
         int key = event.key();
-        if (key == GLFW.GLFW_KEY_W
-                || key == GLFW.GLFW_KEY_A
-                || key == GLFW.GLFW_KEY_S
-                || key == GLFW.GLFW_KEY_D
-                || key == GLFW.GLFW_KEY_SPACE
-                || key == GLFW.GLFW_KEY_TAB) {
+        // 87 = W, 65 = A, 83 = S, 68 = D, 32 = Space, 258 = Tab
+        if (key == 87 || key == 65 || key == 83 || key == 68 || key == 32 || key == 258) {
             cir.setReturnValue(false);
         }
     }
